@@ -51,7 +51,7 @@ function recargar(motivo){
 
 /* ---------- Datos ---------- */
 var COL = {trat:'var(--c-trat)', cons:'var(--c-cons)', apoyo:'var(--c-apoyo)', admin:'var(--c-admin)', serv:'var(--c-serv)', farm:'var(--c-farm)'};
-var D = [], byId = {}, QUICK = [], ROOMS = [];
+var D = [], byId = Object.create(null), QUICK = [], ROOMS = [];
 var KIOSCO = {x:405, y:196}, PASILLO_Y = 362;
 var VERSION = '?';
 
