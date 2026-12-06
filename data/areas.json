@@ -88,6 +88,7 @@
     {
       "id": "otorrino",
       "nombre": "Otorrinolaringología",
+      "corto": "Otorrino",
       "piso": "pa",
       "cat": "cons",
       "estado": "ok",

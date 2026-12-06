@@ -107,11 +107,35 @@ main{padding-bottom:6rem}
 .movil main{padding-bottom:1.2rem}
 p.ayuda{margin:0}
 
+/* Íconos de línea (señalética) */
+.ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* Inicio sin teclado: botones grandes con ícono */
+.toque{display:flex;align-items:center;justify-content:center;gap:.5rem;margin:0;font-size:1.7rem;font-weight:700;color:var(--accent);text-align:center}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;min-height:7.5rem;padding:.7rem .5rem;border:3px solid var(--cc);border-radius:16px;background:var(--panel);color:var(--ink);text-align:center}
+.tile .ti{font-size:2.8rem;line-height:1;color:var(--cc);display:flex}
+.tile .tn{font-size:1.15rem;font-weight:700;line-height:1.2}
+.tile .tp{font-size:.85rem;color:var(--muted)}
+.tiles.grandes .tile{background:var(--cc);color:#fff;min-height:8.5rem}
+.tiles.grandes .tile .tp{color:#fff;opacity:.9}
+.tiles.grandes .tile .ti{color:#fff}
+.tile:active{transform:scale(.97)}
+/* Tarjeta de llegada: número de puerta enorme y una sola frase */
+.llegada{display:flex;align-items:center;gap:1rem;background:#fff4e0;border:3px solid var(--route);border-radius:16px;padding:.9rem 1rem}
+.llegada .num{flex:none;min-width:6.5rem;text-align:center;font-size:4.5rem;font-weight:700;line-height:1;color:var(--route)}
+.llegada .num small{display:block;font-size:1rem;letter-spacing:.12em;color:#6b3a00}
+.llegada .num.ico{font-size:5rem;display:flex;justify-content:center}
+.llegada p{margin:0;font-size:1.5rem;line-height:1.35;color:var(--ink)}
+.llegada b{color:#9a3412}
+@media (max-width:460px){.tiles{grid-template-columns:repeat(2,1fr)}.llegada .num{min-width:5rem;font-size:3.5rem}.llegada p{font-size:1.25rem}}
+
 /* Pantalla de reposo */
 .reposo{position:fixed;inset:0;background:var(--accent);z-index:50;overflow:hidden}
 .reposo-card{position:absolute;left:10%;top:15%;max-width:80%;color:#fff;transition:left 6s ease-in-out,top 6s ease-in-out}
 .reposo-titulo{font-size:3rem;font-weight:700;margin:0}
 .reposo-sub{font-size:1.5rem;margin:.5rem 0 1.2rem;opacity:.92}
+.reposo-mano{font-size:6rem;line-height:1;margin:0 0 .3rem;animation:tocar 1.4s ease-in-out infinite}
+@keyframes tocar{0%,100%{transform:translateY(0)}50%{transform:translateY(18px)}}
 .reposo-dest{font-size:1.6rem;font-weight:700;margin:0;background:rgba(255,255,255,.16);border-radius:12px;padding:.6rem 1rem;display:inline-block}
 
 /* Huellas: aparecen una tras otra, como si alguien caminara */
@@ -124,5 +148,5 @@ p.ayuda{margin:0}
 @keyframes onda{0%{r:16;opacity:.9}100%{r:42;opacity:0}}
 .here-ring{animation:onda 1.6s ease-out infinite}
 .here-dot{animation:pulse 1.6s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){.here-ring{display:none}.here-dot,.flecha{animation:none}.huella{animation:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.here-ring{display:none}.here-dot,.flecha,.reposo-mano{animation:none}.huella{animation:none;opacity:1}}
 @media (max-width:460px){.quick{grid-template-columns:1fr}.dest h2{font-size:1.6rem}}

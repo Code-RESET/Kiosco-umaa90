@@ -89,6 +89,65 @@ var CATEGORIAS = [
 ];
 var verPanel = false;
 
+// Íconos de línea, estilo señalética hospitalaria (dibujados aquí: no dependen del equipo)
+var P = {
+  capsula:'<g transform="rotate(-45 24 24)"><rect x="6" y="17" width="36" height="14" rx="7"/><path d="M24 17v14"/></g>',
+  carpeta:'<path d="M6 14h13l4 4h19v22H6z"/>',
+  hombre:'<g fill="currentColor" stroke="none"><circle cx="24" cy="8.5" r="4.5"/><path d="M19 16h10a3 3 0 0 1 3 3v12h-4v14h-8V31h-4V19a3 3 0 0 1 3-3z"/></g>',
+  mujer:'<g fill="currentColor" stroke="none"><circle cx="24" cy="8.5" r="4.5"/><path d="M20 16h8a3 3 0 0 1 2.9 2.2L35 33h-6v12h-10V33h-6l4.1-14.8A3 3 0 0 1 20 16z"/></g>',
+  edificio:'<path d="M10 42V8h20v34M30 18h8v24M6 42h36M16 14h2M22 14h2M16 21h2M22 21h2M16 28h2M22 28h2M18 42v-7h4v7"/>',
+  ojo:'<path d="M4 24s7-12 20-12 20 12 20 12-7 12-20 12S4 24 4 24z"/><circle cx="24" cy="24" r="6"/>',
+  bisturi:'<path d="M8 40l16-16 4 4-16 16zM24 24l12-16c4 0 6 3 5 6L28 28"/>',
+  oido:'<path d="M15 19a10 10 0 0 1 20 0c0 6-6 8-6 14a6 6 0 0 1-12 0M21 20a4 4 0 0 1 8 0c0 3-3 4-3 6"/>',
+  hueso:'<path d="M15 33l18-18"/><circle cx="11" cy="33" r="4"/><circle cx="15" cy="37" r="4"/><circle cx="33" cy="11" r="4"/><circle cx="37" cy="15" r="4"/>',
+  aire:'<path d="M6 18h22a5 5 0 1 0-5-5M6 26h28a5 5 0 1 1-5 5M6 34h14"/>',
+  campana:'<path d="M8 34h32M10 34a14 14 0 0 1 28 0M24 16v4M20 16h8M6 40h36"/>',
+  pulmones:'<path d="M24 7v15M24 22l-5 4M24 22l5 4M18 14c-6 0-10 10-10 20 0 4 3 6 6 5l6-2V20c0-3-1-6-2-6zM30 14c6 0 10 10 10 20 0 4-3 6-6 5l-6-2V20c0-3 1-6 2-6z"/>',
+  suero:'<rect x="15" y="5" width="18" height="22" rx="4"/><path d="M19 12h10M19 18h6M24 27v7c0 6 6 6 6 10"/>',
+  liston:'<path d="M24 26c-4-5-7-9-7-13a7 7 0 0 1 14 0c0 4-3 8-7 13zM20 22l-8 18 6-2 3 5 5-11M28 22l8 18-6-2-3 5-5-11"/>',
+  rinon:'<path d="M30 8c-8 0-16 6-16 16s8 16 16 16c5 0 8-4 6-8-1-3-6-4-6-8s5-5 6-8c2-4-1-8-6-8z"/>',
+  gota:'<path d="M24 6S12 20 12 28a12 12 0 0 0 24 0C36 20 24 6 24 6z"/>',
+  personas:'<circle cx="17" cy="16" r="5"/><circle cx="32" cy="18" r="4"/><path d="M7 38c0-6 4-11 10-11s10 5 10 11M28 30c1-1 2-2 4-2 5 0 9 4 9 10"/>',
+  manzana:'<path d="M24 15c-3-3-12-3-14 5-2 9 4 20 9 20 2 0 3-1 5-1s3 1 5 1c5 0 11-11 9-20-2-8-11-8-14-5zM24 15c0-4 2-7 5-9"/>',
+  info:'<circle cx="24" cy="24" r="18"/><path d="M24 22v12M24 15v1"/>',
+  estetoscopio:'<path d="M12 6v12a8 8 0 0 0 16 0V6M20 26v6a8 8 0 0 0 16 0v-4"/><circle cx="36" cy="24" r="4"/>',
+  sonda:'<rect x="6" y="6" width="9" height="9" rx="2"/><path d="M15 11h3a6 6 0 0 1 6 6v15a6 6 0 0 0 6 6h6"/><circle cx="40" cy="38" r="3"/>',
+  jeringa:'<path d="M31 7l10 10M36 12L16 32h-6v-6L30 6zM10 38l-4 4M21 17l4 4M25 13l4 4"/>',
+  pin:'<path d="M24 44s14-14 14-24a14 14 0 0 0-28 0c0 10 14 24 14 24z"/><circle cx="24" cy="20" r="5"/>',
+  mano:'<path d="M18 26V10a3 3 0 0 1 6 0v12M24 20a3 3 0 0 1 6 0v3M30 22a3 3 0 0 1 6 0v3M36 25a3 3 0 0 1 6 0v7c0 8-6 12-12 12h-4c-5 0-8-3-10-7l-5-8a3 3 0 0 1 5-3l2 3"/>'
+};
+var ICONOS = {farmacia:'capsula', archivo:'carpeta', 'wc-pa':'hombre', 'wc-pa-m':'mujer', 'wc-pb':'hombre', 'wc-pb-m':'mujer', modulo:'edificio',
+  oftalmologia:'ojo', cirugia:'bisturi', otorrino:'oido', ortopedia:'hueso', inhalo:'aire', recepcion:'campana', neumologia:'pulmones',
+  quimio:'suero', oncologia:'liston', nefrologia:'rinon', hemo:'gota', tsocial:'personas', nutricion:'manzana',
+  admision:'info', urologia:'estetoscopio', endoscopias:'sonda', anestesiologia:'jeringa'};
+function svgIcono(nombre){ return '<svg class="ic" viewBox="0 0 48 48" aria-hidden="true">' + (P[nombre] || P.pin) + '</svg>'; }
+function icono(d){ return svgIcono(ICONOS[d.id]); }
+function puertaDe(d){ return d.orden || (d.mismoLugar && byId[d.mismoLugar] && byId[d.mismoLugar].orden) || 0; }
+
+// Una sola instrucción corta: lo único que el paciente debe recordar
+function frase(d){
+  var t = '';
+  if (d.piso !== kiosco) t += 'Tome el elevador y ' + (d.piso === 'pa' ? '<b>suba al 1er piso</b>' : '<b>baje a planta baja</b>') + '. ';
+  var n = puertaDe(d);
+  if (n) t += 'Busque la <b>puerta ' + n + '</b> en el pasillo de consultorios.';
+  else if (d.id === 'farmacia') t += 'Farmacia está <b>junto al tótem del 1er piso</b>.';
+  else if (d.id === 'archivo') t += 'Entre a <b>Farmacia</b>: Archivo está al fondo, a la izquierda.';
+  else if (d.id === 'admision') t += 'Siga el pasillo de planta baja: Admisión es la <b>primera área a la derecha</b>.';
+  else if (d.id === 'urologia' || d.id === 'endoscopias' || d.mismoLugar === 'endoscopias') t += 'Busque la <b>puerta doble</b> de Urología y Endoscopías, en el pasillo de planta baja.';
+  else if (d.piso === 'pb' && d.cat === 'serv') t += 'Están al <b>final del pasillo de planta baja</b>, junto a la entrada principal.';
+  else t += esc(d.referencia || '');
+  return t;
+}
+function llegadaHTML(d){
+  var n = puertaDe(d);
+  var izq = n ? '<div class="num"><small>PUERTA</small>' + n + '</div>' : '<div class="num ico" aria-hidden="true">' + icono(d) + '</div>';
+  return '<div class="llegada">' + izq + '<p>' + frase(d) + '</p></div>';
+}
+
+function tileHTML(d){
+  return '<button class="tile" type="button" data-go="' + d.id + '" style="--cc:' + COL[d.cat] + '"><span class="ti" aria-hidden="true">' + icono(d) + '</span><span class="tn">' + esc(corto(d)) + '</span><span class="tp">' + pisoTxt(d.piso) + '</span></button>';
+}
+
 function render(){
   document.getElementById('floorPill').textContent = (MOVIL ? 'Ruta desde: ' : 'Usted está en: ') + pisoTxt(kiosco);
   if (MOVIL) {
@@ -120,6 +179,24 @@ function renderInicio(){
       var d = byId[id]; if (!d) return '';
       return '<button class="qbtn" type="button" data-go="' + id + '" style="background:' + COL[d.cat] + '">' + esc(corto(d)) + '<span>' + pisoTxt(d.piso) + '</span></button>';
     }).join('') + '</div>';
+  if (!q) {
+    // Pantalla sin teclado: el paciente toca el dibujo de su destino
+    var grupos = CATEGORIAS.map(function(c){
+      var ds = D.filter(function(d){ return c.cats.indexOf(d.cat) >= 0; }).sort(function(a,b){ return corto(a).localeCompare(corto(b), 'es'); });
+      return '<p class="label">' + c.nombre + '</p><div class="tiles">' + ds.map(tileHTML).join('') + '</div>';
+    }).join('');
+    $main.innerHTML =
+      '<p class="toque">' + svgIcono('mano') + ' Toque el lugar a donde va</p>' +
+      '<p class="label">Lo más buscado</p><div class="tiles grandes">' + QUICK.map(function(id){
+        // El sanitario de "lo más buscado" es el del piso donde está el tótem
+        if (id === 'wc-pa' && kiosco === 'pb' && byId['wc-pb']) id = 'wc-pb';
+        return byId[id] ? tileHTML(byId[id]) : ''; }).join('') + '</div>' +
+      grupos +
+      '<p class="label">¿No lo encuentra? Escríbalo aquí</p>' +
+      '<label class="search" for="q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7" fill="none" stroke="var(--muted)" stroke-width="2.4"/><path d="M16 16l5 5" stroke="var(--muted)" stroke-width="2.4" stroke-linecap="round"/></svg>' +
+      '<input id="q" type="search" autocomplete="off" placeholder="Ejemplo: farmacia, riñón, ojos…" value=""></label>' +
+      (verPanel ? panelEstado() : '');
+  } else
   $main.innerHTML =
     '<label class="search" for="q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7" fill="none" stroke="var(--muted)" stroke-width="2.4"/><path d="M16 16l5 5" stroke="var(--muted)" stroke-width="2.4" stroke-linecap="round"/></svg>' +
     '<input id="q" type="search" autocomplete="off" placeholder="Escriba un servicio: farmacia, riñón, ojos…" value="' + esc(vista.q) + '"></label>' +
@@ -174,8 +251,8 @@ function renderRuta(d){
   // Dos vistas: el piso completo (para ubicarse) y un acercamiento (para ver la puerta)
   var mapa;
   if (d.piso === 'pa') {
-    mapa = '<p class="maptit">' + (MOVIL ? (kiosco === 'pa' ? '📍 Del tótem del 1er piso → su destino' : '🛗 Al salir del elevador → su destino') : kiosco === 'pa' ? '📍 Usted está aquí → su destino' : '🛗 Al salir del elevador → su destino') + '</p>' + mapaPA(d, false);
-    if (d.estado !== 'pendiente') mapa += '<p class="maptit">🔍 Acercamiento a su destino</p><div class="zoombox">' + mapaPA(d, true) + '</div>';
+    mapa = '<p class="maptit">' + (MOVIL ? (kiosco === 'pa' ? 'Del tótem del 1er piso → su destino' : 'Al salir del elevador → su destino') : kiosco === 'pa' ? 'Usted está aquí → su destino' : 'Al salir del elevador → su destino') + '</p>' + mapaPA(d, false);
+    if (d.estado !== 'pendiente') mapa += '<p class="maptit">Acercamiento a su destino</p><div class="zoombox">' + mapaPA(d, true) + '</div>';
     mapa += leyenda(d);
   } else mapa = mapaPB(d);
   var zoomBtn = '';
@@ -188,9 +265,9 @@ function renderRuta(d){
     }).join('') + '</ol>';
   $main.innerHTML =
     '<div class="dest"><span class="dot" style="background:' + COL[d.cat] + ';width:1.2rem;height:1.2rem"></span><h2>' + esc(d.nombre) + '</h2></div>' +
-    '<p class="resumen">' + resumen(d) + '</p>' +
-    (d.horario ? '<p class="horario">🕒 ' + esc(d.horario) + '</p>' : '') +
-    (cruza ? '<div class="dest"><span class="badge acc">♿ Ruta por elevador</span></div>' : '') +
+    llegadaHTML(d) +
+    (d.horario ? '<p class="horario">' + esc(d.horario) + '</p>' : '') +
+    (cruza ? '<div class="dest"><span class="badge acc">Ruta accesible por elevador</span></div>' : '') +
     (VER_QR ? qrHTML(d) : '') +
     aviso + '<div class="mapbox">' + mapa + zoomBtn + '</div>' + lista + ayuda +
     (MOVIL ? '' : '<div class="actions"><button class="big" type="button" data-home>Volver al inicio</button></div>') +
@@ -208,7 +285,7 @@ function qrHTML(d){
     qr.addData(urlMovil(d));
     qr.make();
     return '<div class="qrbox">' + qr.createSvgTag({cellSize:4, margin:2, scalable:true}) +
-      '<p><b>📱 Lleve la ruta en su celular</b>Abra la cámara y apunte a este código. Verá estos mismos pasos en su teléfono.</p></div>';
+      '<p><b>Lleve la ruta en su celular</b>Abra la cámara y apunte a este código. Verá estos mismos pasos en su teléfono.</p></div>';
   } catch(e) { registrarError('QR: ' + e.message); return ''; }
 }
 
@@ -348,10 +425,10 @@ function mapaPB(dest){
   h += '<path d="M262 344 h16 v26 h12 l-20 24 l-20 -24 h12 z" fill="var(--accent)" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>';
   h += '<rect x="215" y="286" width="110" height="54" rx="10" fill="var(--accent)"/><text x="270" y="310" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">ENTRADA</text><text x="270" y="328" font-size="11" fill="#fff" text-anchor="middle">lateral</text>';
   // rampa a Admisión
-  h += '<text x="470" y="470" font-size="13" font-weight="700" fill="var(--c-cons)" text-anchor="end">♿ Rampa</text>';
+  h += '<text x="470" y="470" font-size="13" font-weight="700" fill="var(--c-cons)" text-anchor="end">Rampa</text>';
   // rampa de discapacidad (zona norte del andador)
   h += '<rect x="640" y="380" width="240" height="85" rx="8" fill="#e3edf7" stroke="var(--c-cons)" stroke-width="2" stroke-dasharray="6 4"/>' +
-       '<text x="760" y="428" font-size="15" font-weight="700" fill="var(--c-cons)" text-anchor="middle">♿ Rampa discapacidad</text>';
+       '<text x="760" y="428" font-size="15" font-weight="700" fill="var(--c-cons)" text-anchor="middle">Rampa accesible</text>';
   // consultorios al sur del andador
   PB_CUARTOS.forEach(function(c){
     var d = byId[c.id]; if (!d) return;
