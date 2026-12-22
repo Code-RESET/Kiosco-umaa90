@@ -491,12 +491,21 @@ document.addEventListener('contextmenu', function(e){ e.preventDefault(); });
 
 /* ---------- Inactividad: regreso al inicio y pantalla de reposo ---------- */
 var tInicio, tReposo, tMover;
-var reposo = document.getElementById('reposo'), card = document.getElementById('reposoCard'), destTxt = document.getElementById('reposoDest');
+var reposo = document.getElementById('reposo'), card = document.getElementById('reposoCard'), ejBox = document.getElementById('reposoEj');
+// Ejemplos reales que se muestran en el reposo (comunican "qué hay dentro")
+var EJEMPLOS = ['farmacia','hemo','quimio','oncologia','nefrologia','oftalmologia','otorrino','ortopedia','tsocial','nutricion','recepcion','admision','wc-pa'];
+var ejI = 0;
 function moverReposo(){
-  card.style.left = (5 + Math.random() * 40) + '%';
-  card.style.top = (8 + Math.random() * 55) + '%';
-  var d = byId[QUICK[Math.floor(Math.random() * QUICK.length)]];
-  if (d) destTxt.textContent = corto(d) + ' · ' + pisoTxt(d.piso);
+  card.style.left = (4 + Math.random() * 28) + '%';
+  card.style.top = (8 + Math.random() * 42) + '%';
+  // rota una ventana de 4 ejemplos reales, con su ícono
+  var html = '';
+  for (var k = 0; k < 4; k++){
+    var d = byId[EJEMPLOS[(ejI + k) % EJEMPLOS.length]];
+    if (d) html += '<span class="chip">' + icono(d) + corto(d) + '</span>';
+  }
+  ejI = (ejI + 4) % EJEMPLOS.length;
+  if (ejBox) ejBox.innerHTML = html;
 }
 function mostrarReposo(){ reposo.hidden = false; moverReposo(); tMover = setInterval(moverReposo, 8000); }
 function actividad(){

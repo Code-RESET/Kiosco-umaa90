@@ -131,12 +131,16 @@ p.ayuda{margin:0}
 
 /* Pantalla de reposo */
 .reposo{position:fixed;inset:0;background:var(--accent);z-index:50;overflow:hidden}
-.reposo-card{position:absolute;left:10%;top:15%;max-width:80%;color:#fff;transition:left 6s ease-in-out,top 6s ease-in-out}
-.reposo-titulo{font-size:3rem;font-weight:700;margin:0}
-.reposo-sub{font-size:1.5rem;margin:.5rem 0 1.2rem;opacity:.92}
-.reposo-mano{font-size:6rem;line-height:1;margin:0 0 .3rem;animation:tocar 1.4s ease-in-out infinite}
+.reposo-card{position:absolute;left:8%;top:12%;max-width:84%;color:#fff;transition:left 6s ease-in-out,top 6s ease-in-out}
+.reposo-eyebrow{font-size:1.2rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.8;margin:0 0 .4rem}
+.reposo-titulo{font-size:3.2rem;font-weight:700;margin:0;line-height:1.1}
+.reposo-mano{font-size:5rem;line-height:1;margin:1rem 0 .3rem;animation:tocar 1.4s ease-in-out infinite}
 @keyframes tocar{0%,100%{transform:translateY(0)}50%{transform:translateY(18px)}}
-.reposo-dest{font-size:1.6rem;font-weight:700;margin:0;background:rgba(255,255,255,.16);border-radius:12px;padding:.6rem 1rem;display:inline-block}
+.reposo-sub{font-size:1.6rem;margin:.3rem 0 1.4rem;opacity:.95;max-width:22ch}
+.reposo-ejlabel{font-size:1.15rem;opacity:.8;margin:0 0 .6rem}
+.reposo-ej{display:flex;flex-wrap:wrap;gap:.6rem;max-width:30rem}
+.reposo-ej .chip{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:.55rem 1rem;font-size:1.35rem;font-weight:700}
+.reposo-ej .chip .ic{width:1.5rem;height:1.5rem}
 
 /* Huellas: aparecen una tras otra, como si alguien caminara */
 @keyframes paso{0%{opacity:0}6%{opacity:1}55%{opacity:1}75%{opacity:0}100%{opacity:0}}
