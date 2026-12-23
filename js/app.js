@@ -355,16 +355,17 @@ function escalera(x, y){
 
 function mapaPA(dest, zoom){
   var enPA = kiosco === 'pa';
+  var PA_DX = -308, KX = KIOSCO.x + PA_DX, KY = KIOSCO.y;  // el elevador conecta por el extremo izquierdo, junto a los baños (espacio 1)
   var vb = '0 60 920 650';
   if (dest && zoom) {
-    if (dest.id === 'farmacia' || dest.id === 'archivo') vb = '200 70 420 290';
+    if (dest.id === 'farmacia' || dest.id === 'archivo') vb = '0 70 320 300';
     else {
       var rz = ROOMS.filter(function(x){ return x.id === dest.id || x.id === dest.mismoLugar; })[0];
       if (rz) { var x0 = Math.max(0, Math.min(920 - 440, rz.x + rz.w / 2 - 220)); vb = x0 + ' 245 440 380'; }
     }
   }
   var h = '<svg viewBox="' + vb + '" role="img" aria-label="Mapa del 1er piso">';
-  h += '<polyline points="360,200 40,250 40,' + PASILLO_Y + ' 70,' + PASILLO_Y + '" fill="none" stroke="var(--hall)" stroke-width="40" stroke-linejoin="round"/>';
+  h += '<polyline points="' + KX + ',205 ' + KX + ',' + PASILLO_Y + '" fill="none" stroke="var(--hall)" stroke-width="40" stroke-linecap="butt"/>';
   h += '<rect x="62" y="328" width="804" height="312" rx="8" fill="#f3f6f4" stroke="#a9b7b0" stroke-width="2"/>';
   h += '<rect x="62" y="335" width="804" height="56" fill="var(--hall)"/>';
   h += '<text x="80" y="354" font-size="14" font-weight="700" fill="var(--hall-ink)">Pasillo de consultorios</text>';
@@ -377,27 +378,34 @@ function mapaPA(dest, zoom){
     if (d && d.orden) h += '<text x="' + cx + '" y="' + (r.y + r.h - 14) + '" font-size="' + (r.w < 45 ? 15 : 18) + '" font-weight="700" fill="#fff" text-anchor="middle" opacity="' + (op < 1 ? 0.85 : 1) + '">' + d.orden + '</text>';
   });
   var fs = dest && (dest.id === 'farmacia' || dest.id === 'archivo');
-  h += '<rect x="250" y="112" width="120" height="62" rx="10" fill="var(--c-farm)" opacity="' + (dest && !fs ? 0.45 : 1) + '" stroke="' + (fs ? 'var(--route)' : '#fff') + '" stroke-width="' + (fs ? 6 : 3) + '"/>';
-  h += '<text x="310" y="138" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">Farmacia</text><text x="310" y="160" font-size="13" fill="#fff" text-anchor="middle">y Archivo</text>';
-  h += '<line x1="40" y1="380" x2="40" y2="612" stroke="var(--hall)" stroke-width="22"/>' + escalera(20, 612) +
+  h += '<rect x="6" y="90" width="46" height="210" rx="10" fill="var(--c-farm)" opacity="' + (dest && !fs ? 0.45 : 1) + '" stroke="' + (fs ? 'var(--route)' : '#fff') + '" stroke-width="' + (fs ? 6 : 3) + '"/>';
+  h += '<text transform="translate(29,195) rotate(-90)" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">Farmacia y Archivo</text>';
+  h += escalera(20, 612) +
        '<text x="41" y="692" font-size="15" font-weight="700" fill="var(--c-serv)" text-anchor="middle">Escaleras</text>';
   h += escalera(868, 335) + '<text x="889" y="414" font-size="14" font-weight="700" fill="var(--c-serv)" text-anchor="middle">Escaleras</text>';
-  h += nucleo();
-  [150, 385, 600].forEach(function(x){ h += '<rect x="' + x + '" y="268" width="150" height="52" rx="6" fill="#8d7768"/><text x="' + (x + 75) + '" y="299" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">Sala de espera</text>'; });
+  h += '<g transform="translate(' + PA_DX + ',0)">' + nucleo() + '</g>';
+  [{x:170,w:270},{x:470,w:300}].forEach(function(s){ h += '<rect x="' + s.x + '" y="268" width="' + s.w + '" height="52" rx="6" fill="#8d7768"/><text x="' + (s.x + s.w / 2) + '" y="299" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">Sala de espera</text>'; });
   if (dest && dest.estado !== 'pendiente') {
-    var start = enPA ? KIOSCO.x + ',' + KIOSCO.y : '460,185', pts = null, r = null;
-    if (fs) pts = start + ' 310,176';
+    var start = enPA ? KX + ',' + KY : (460 + PA_DX) + ',185', pts = null, r = null;
+    if (fs) pts = start + ' 29,205';
     else {
       r = ROOMS.filter(function(x){ return x.id === dest.id || x.id === dest.mismoLugar; })[0];
-      if (r) { var cx = r.x + r.w / 2; pts = start + ' 360,205 40,250 40,' + PASILLO_Y + ' ' + cx + ',' + PASILLO_Y + ' ' + cx + ',' + (r.y + 6); }
+      if (r) { var cx = r.x + r.w / 2; pts = start + ' ' + KX + ',210 ' + KX + ',' + PASILLO_Y + ' ' + cx + ',' + PASILLO_Y + ' ' + cx + ',' + (r.y + 6); }
     }
     if (pts) h += huellas(pts);
-    if (fs) h += flecha(310, 108, 0);
+    if (fs) h += flecha(29, 170, 0);
     else if (r) h += flecha(r.x + r.w / 2, r.y + 2, 0);
   }
-  if (!enPA && !zoom) h += '<circle cx="460" cy="185" r="13" fill="var(--accent)" stroke="#fff" stroke-width="4"/>' +
-    '<rect x="370" y="207" width="180" height="28" rx="14" fill="var(--accent)"/><text x="460" y="226" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">Aquí sale del elevador</text>';
-  h += aqui(enPA) + '</svg>';
+  if (!enPA && !zoom) h += '<g transform="translate(' + PA_DX + ',0)"><circle cx="460" cy="185" r="13" fill="var(--accent)" stroke="#fff" stroke-width="4"/>' +
+    '<rect x="370" y="207" width="180" height="28" rx="14" fill="var(--accent)"/><text x="460" y="226" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">Aquí sale del elevador</text></g>';
+  if (enPA) {
+    var etq = MOVIL ? 'Punto de partida' : 'Usted se encuentra aquí';
+    h += '<circle class="here-ring" cx="' + KX + '" cy="' + KY + '" r="16" fill="none" stroke="var(--here)" stroke-width="4"/>' +
+      '<circle class="here-dot" cx="' + KX + '" cy="' + KY + '" r="15" fill="var(--here)" stroke="#fff" stroke-width="4"/>' +
+      '<rect x="' + (KX + 22) + '" y="' + (KY - 15) + '" width="214" height="30" rx="15" fill="var(--here)"/>' +
+      '<text x="' + (KX + 129) + '" y="' + (KY + 6) + '" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">' + etq + '</text>';
+  }
+  h += '</svg>';
   return h;
 }
 
