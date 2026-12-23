@@ -491,7 +491,7 @@ document.body.addEventListener('click', function(e){
   var cb = e.target.closest('[data-cat]');
   if (cb) { var c = cb.getAttribute('data-cat'); vista = {t:'inicio', q:'', cat:(vista.cat === c ? '' : c)}; render(); return; }
   var ac = e.target.closest('[data-acc]');
-  if (ac) { var on = document.documentElement.classList.toggle('acc'); ac.setAttribute('aria-pressed', on); var et = ac.querySelector('span'); if (et) et.textContent = on ? 'Letra normal' : 'Letra grande'; return; }
+  if (ac) { var on = document.documentElement.classList.toggle('acc'); ac.setAttribute('aria-pressed', on); var et = ac.querySelector('span'); if (et) et.textContent = on ? 'Normal' : 'Agrandar'; return; }
   if (e.target.closest('[data-home]')) { vista = {t:'inicio', q:''}; render(); window.scrollTo(0, 0); return; }
   var p = e.target.closest('[data-piso]');
   if (p) { kiosco = p.getAttribute('data-piso'); render(); return; }
@@ -517,7 +517,7 @@ function moverReposo(){
   ejI = (ejI + 4) % EJEMPLOS.length;
   if (ejBox) ejBox.innerHTML = html;
 }
-function quitarAcc(){ document.documentElement.classList.remove('acc'); var b = document.querySelector('[data-acc]'); if (b) { b.setAttribute('aria-pressed', 'false'); var e = b.querySelector('span'); if (e) e.textContent = 'Letra grande'; } }
+function quitarAcc(){ document.documentElement.classList.remove('acc'); var b = document.querySelector('[data-acc]'); if (b) { b.setAttribute('aria-pressed', 'false'); var e = b.querySelector('span'); if (e) e.textContent = 'Agrandar'; } }
 function mostrarReposo(){ quitarAcc(); reposo.hidden = false; moverReposo(); tMover = setInterval(moverReposo, 8000); }
 function actividad(){
   clearTimeout(tInicio); clearTimeout(tReposo);
