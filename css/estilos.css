@@ -92,9 +92,17 @@ footer.bottom{padding:.6rem max(16px,1.2rem);border-top:1px solid var(--line);di
 .panel ul{margin:6px 0 0;padding-left:20px}
 
 /* Botón flotante de inicio: siempre visible, abajo a la derecha */
-.fab-inicio{position:fixed;right:max(16px,1.2rem);bottom:max(16px,1.2rem);z-index:40;display:flex;align-items:center;gap:.5rem;border:3px solid #fff;border-radius:999px;background:var(--accent);color:#fff;padding:.9rem 1.4rem;font-size:1.35rem;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.28)}
-.fab-inicio svg{width:1.8rem;height:1.8rem}
-.fab-inicio:active{transform:scale(.96)}
+.fabs{position:fixed;right:max(16px,1.2rem);top:48%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:.9rem;align-items:flex-end}
+.fab{display:flex;align-items:center;gap:.5rem;border:3px solid #fff;border-radius:999px;padding:.9rem 1.4rem;font-size:1.35rem;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+.fab svg{width:1.8rem;height:1.8rem}
+.fab:active{transform:scale(.96)}
+.fab-inicio{background:var(--accent);color:#fff}
+.fab-acc{background:#fff;color:var(--accent);border-color:var(--accent)}
+.fab-acc[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:#fff}
+/* Accesibilidad: letra grande + alto contraste */
+html.acc{font-size:clamp(22px,3.2vw,36px);--screen:#ffffff;--panel:#ffffff;--bg:#ffffff;--ink:#000000;--muted:#1c1c1c;--line:#000000}
+html.acc .row,html.acc .tile,html.acc .cbtn{border-width:3px}
+html.acc .search{border-color:#000}
 main{padding-bottom:6rem}
 
 /* Código QR para llevar la ruta en el celular */
@@ -103,7 +111,7 @@ main{padding-bottom:6rem}
 .qrbox p{margin:0;font-size:1.15rem;line-height:1.4}
 .qrbox b{display:block;font-size:1.3rem;color:var(--accent);margin-bottom:.2rem}
 /* Modo celular: solo la ruta, sin botón de inicio */
-.movil .fab-inicio{display:none}
+.movil .fabs{display:none}
 .movil main{padding-bottom:1.2rem}
 p.ayuda{margin:0}
 

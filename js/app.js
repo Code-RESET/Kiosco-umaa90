@@ -490,6 +490,8 @@ document.body.addEventListener('click', function(e){
   if (go) { vista = {t:'ruta', id:go.getAttribute('data-go')}; mapaCompleto = false; render(); window.scrollTo(0, 0); return; }
   var cb = e.target.closest('[data-cat]');
   if (cb) { var c = cb.getAttribute('data-cat'); vista = {t:'inicio', q:'', cat:(vista.cat === c ? '' : c)}; render(); return; }
+  var ac = e.target.closest('[data-acc]');
+  if (ac) { var on = document.documentElement.classList.toggle('acc'); ac.setAttribute('aria-pressed', on); var et = ac.querySelector('span'); if (et) et.textContent = on ? 'Letra normal' : 'Letra grande'; return; }
   if (e.target.closest('[data-home]')) { vista = {t:'inicio', q:''}; render(); window.scrollTo(0, 0); return; }
   var p = e.target.closest('[data-piso]');
   if (p) { kiosco = p.getAttribute('data-piso'); render(); return; }
@@ -515,10 +517,11 @@ function moverReposo(){
   ejI = (ejI + 4) % EJEMPLOS.length;
   if (ejBox) ejBox.innerHTML = html;
 }
-function mostrarReposo(){ reposo.hidden = false; moverReposo(); tMover = setInterval(moverReposo, 8000); }
+function quitarAcc(){ document.documentElement.classList.remove('acc'); var b = document.querySelector('[data-acc]'); if (b) { b.setAttribute('aria-pressed', 'false'); var e = b.querySelector('span'); if (e) e.textContent = 'Letra grande'; } }
+function mostrarReposo(){ quitarAcc(); reposo.hidden = false; moverReposo(); tMover = setInterval(moverReposo, 8000); }
 function actividad(){
   clearTimeout(tInicio); clearTimeout(tReposo);
-  tInicio = setTimeout(function(){ vista = {t:'inicio', q:''}; verPanel = false; render(); window.scrollTo(0, 0); }, INACTIVO_INICIO);
+  tInicio = setTimeout(function(){ quitarAcc(); vista = {t:'inicio', q:''}; verPanel = false; render(); window.scrollTo(0, 0); }, INACTIVO_INICIO);
   tReposo = setTimeout(mostrarReposo, INACTIVO_REPOSO);
 }
 if (!MOVIL) ['click','input','touchstart','keydown'].forEach(function(ev){ document.addEventListener(ev, actividad, {passive:true}); });
