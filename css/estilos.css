@@ -140,16 +140,14 @@ p.ayuda{margin:0}
 
 /* Pantalla de reposo */
 .reposo{position:fixed;inset:0;background:var(--accent);z-index:50;overflow:hidden}
-.reposo-card{position:absolute;left:8%;top:12%;max-width:84%;color:#fff;transition:left 6s ease-in-out,top 6s ease-in-out}
-.reposo-eyebrow{font-size:1.2rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.8;margin:0 0 .4rem}
-.reposo-titulo{font-size:3.2rem;font-weight:700;margin:0;line-height:1.1}
-.reposo-mano{font-size:5rem;line-height:1;margin:1rem 0 .3rem;animation:tocar 1.4s ease-in-out infinite}
-@keyframes tocar{0%,100%{transform:translateY(0)}50%{transform:translateY(18px)}}
-.reposo-sub{font-size:1.6rem;margin:.3rem 0 1.4rem;opacity:.95;max-width:22ch}
-.reposo-ejlabel{font-size:1.15rem;opacity:.8;margin:0 0 .6rem}
-.reposo-ej{display:flex;flex-wrap:wrap;gap:.6rem;max-width:30rem}
-.reposo-ej .chip{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:.55rem 1rem;font-size:1.35rem;font-weight:700}
-.reposo-ej .chip .ic{width:1.5rem;height:1.5rem}
+.reposo-card{position:absolute;left:50%;top:7%;transform:translateX(-50%);width:min(90%,880px);color:#fff;text-align:center;transition:top 6s ease-in-out}
+.reposo-titulo{font-size:3rem;font-weight:700;margin:0 0 1rem;line-height:1.1}
+.reposo-mapa{background:#fff;border-radius:18px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.reposo-mapa svg{width:100%;height:auto;display:block}
+.reposo-mano{display:inline-block;animation:tocar 1.4s ease-in-out infinite}
+.reposo-mano .ic{width:2.2rem;height:2.2rem;vertical-align:middle}
+@keyframes tocar{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
+.reposo-sub{font-size:1.7rem;font-weight:600;margin:1.1rem auto 0;opacity:.97;max-width:26ch}
 
 /* Huellas: aparecen una tras otra, como si alguien caminara */
 @keyframes paso{0%{opacity:0}6%{opacity:1}55%{opacity:1}75%{opacity:0}100%{opacity:0}}

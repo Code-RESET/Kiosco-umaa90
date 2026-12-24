@@ -501,24 +501,17 @@ document.addEventListener('contextmenu', function(e){ e.preventDefault(); });
 
 /* ---------- Inactividad: regreso al inicio y pantalla de reposo ---------- */
 var tInicio, tReposo, tMover;
-var reposo = document.getElementById('reposo'), card = document.getElementById('reposoCard'), ejBox = document.getElementById('reposoEj');
-// Ejemplos reales que se muestran en el reposo (comunican "qué hay dentro")
-var EJEMPLOS = ['farmacia','hemo','quimio','oncologia','nefrologia','oftalmologia','otorrino','ortopedia','tsocial','nutricion','recepcion','admision','wc-pa'];
-var ejI = 0;
+var reposo = document.getElementById('reposo'), card = document.getElementById('reposoCard'), reposoMapa = document.getElementById('reposoMapa');
 function moverReposo(){
-  card.style.left = (4 + Math.random() * 28) + '%';
-  card.style.top = (8 + Math.random() * 42) + '%';
-  // rota una ventana de 4 ejemplos reales, con su ícono
-  var html = '';
-  for (var k = 0; k < 4; k++){
-    var d = byId[EJEMPLOS[(ejI + k) % EJEMPLOS.length]];
-    if (d) html += '<span class="chip">' + icono(d) + corto(d) + '</span>';
-  }
-  ejI = (ejI + 4) % EJEMPLOS.length;
-  if (ejBox) ejBox.innerHTML = html;
+  // deriva vertical suave para proteger el panel (anti-quemado), manteniendo el mapa centrado
+  card.style.top = (4 + Math.random() * 9) + '%';
+}
+function pintarMapaReposo(){
+  // muestra el mapa del piso de este tótem (con sus pasillos), en vista general
+  if (reposoMapa) reposoMapa.innerHTML = (kiosco === 'pa' ? mapaPA(null, false) : mapaPB(null));
 }
 function quitarAcc(){ document.documentElement.classList.remove('acc'); var b = document.querySelector('[data-acc]'); if (b) { b.setAttribute('aria-pressed', 'false'); var e = b.querySelector('span'); if (e) e.textContent = 'Agrandar'; } }
-function mostrarReposo(){ quitarAcc(); reposo.hidden = false; moverReposo(); tMover = setInterval(moverReposo, 8000); }
+function mostrarReposo(){ quitarAcc(); pintarMapaReposo(); reposo.hidden = false; moverReposo(); tMover = setInterval(moverReposo, 8000); }
 function actividad(){
   clearTimeout(tInicio); clearTimeout(tReposo);
   tInicio = setTimeout(function(){ quitarAcc(); vista = {t:'inicio', q:''}; verPanel = false; render(); window.scrollTo(0, 0); }, INACTIVO_INICIO);
